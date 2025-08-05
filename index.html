@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CV: Vladyslav Bevza - AI Creative Producer</title>
+    
+    <meta name="description" content="Резюме Владислава Бевзы, AI-креативного продюсера, специализирующегося на построении 'фабрик креативов' для B2C-приложений.">
+    <meta property="og:title" content="CV: Vladyslav Bevza - AI Creative Producer">
+    <meta property="og:description" content="Сплав системного продакшена, AI-экспертизы и понимания психологии аудитории.">
+    <meta property="og:image" content="https://i.postimg.cc/Fsgq9MJg/1721313573084.jpg">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-gradient-start: #1a1a2e;
+            --bg-gradient-end: #16213e;
+            --card-bg: rgba(255, 255, 255, 0.05);
+            --text-primary: #e0e0e0;
+            --text-secondary: #b5b5c5; 
+            --accent: #0f8b8d;
+            --accent-light: #58a6ff;
+            --border-color: rgba(255, 255, 255, 0.1);
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, var(--bg-gradient-end), var(--bg-gradient-start));
+            color: var(--text-primary);
+            margin: 0;
+            padding: 30px 15px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+            font-size: 16px; 
+            line-height: 1.6;
+        }
+
+        .resume-container {
+            max-width: 900px;
+            width: 100%;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            backdrop-filter: blur(10px);
+            animation: fadeIn 1s ease-out;
+            position: relative;
+        }
+
+        /* --- Language Switcher Styles --- */
+        .lang-switcher {
+            position: absolute;
+            top: 20px;
+            right: 25px;
+            font-size: 0.9rem;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 5px;
+            display: flex;
+        }
+        .lang-switcher a {
+            padding: 5px 10px;
+            color: var(--text-secondary);
+            text-decoration: none;
+            border-radius: 15px;
+            transition: all 0.3s ease;
+        }
+        .lang-switcher a.active {
+            background-color: var(--accent);
+            color: white;
+            cursor: default;
+        }
+
+        /* --- JS Language Logic --- */
+        .lang-en { display: none; }
+        body.show-en .lang-ru { display: none; }
+        body.show-en .lang-en { display: inline; }
+        body.show-en .lang-en.block { display: block; }
+        body.show-en .lang-en.list-item { display: list-item; }
+
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .header {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 30px;
+            margin-bottom: 30px;
+            padding-right: 80px; /* Space for lang switcher */
+        }
+
+        .profile-photo {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--accent);
+            flex-shrink: 0;
+        }
+
+        .header-info h1 {
+            margin: 0;
+            font-size: 2.25rem;
+            color: #ffffff;
+            line-height: 1.2;
+        }
+
+        .header-info .title {
+            margin: 5px 0 15px;
+            font-size: 1.125rem;
+            color: var(--accent);
+            font-weight: 500;
+        }
+
+        .contact-info a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            margin-right: 20px;
+            transition: color 0.3s ease;
+        }
+        .contact-info a:hover { color: var(--accent-light); }
+        section { margin-bottom: 30px; }
+        h2 {
+            font-size: 1.5rem;
+            color: var(--accent-light);
+            border-bottom: 2px solid var(--accent);
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+
+        .job-item {
+            margin-bottom: 25px;
+            padding-left: 20px;
+            border-left: 2px solid var(--border-color);
+            transition: border-color 0.3s ease;
+        }
+        .job-item:hover { border-left: 2px solid var(--accent); }
+        .job-item h3 { margin: 0 0 5px 0; font-size: 1.1rem; color: var(--text-primary); }
+        .job-item .company { color: var(--accent-light); font-weight: 500; }
+        .job-item .date { color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 10px; }
+        .job-item ul { padding-left: 20px; margin: 0; }
+        .job-item li { margin-bottom: 10px; line-height: 1.6; color: var(--text-secondary); font-size: 1rem; }
+
+        @media (max-width: 768px) {
+            .lang-switcher { top: 15px; right: 15px; }
+            body { padding: 20px 10px; align-items: flex-start; }
+            .resume-container { padding: 25px; }
+            .header { flex-direction: column; text-align: center; gap: 20px; padding-right: 0; }
+            .profile-photo { width: 100px; height: 100px; }
+            .header-info h1 { font-size: 1.8rem; }
+            .header-info .title { font-size: 1rem; }
+            h2 { font-size: 1.3rem; }
+            .job-item h3 { font-size: 1rem; }
+        }
+
+        @media print {
+            .lang-switcher { display: none; }
+            body { background: none; color: #000; padding: 0; font-size: 12pt; }
+            .resume-container { box-shadow: none; border: none; padding: 0; backdrop-filter: none; }
+            .header, .job-item { border-color: #ccc; }
+            .profile-photo { display: none; }
+            h1, h2, h3, .job-item .company { color: #000; }
+            a { color: #000; text-decoration: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="resume-container">
+        
+        <div class="lang-switcher">
+            <a href="#" id="lang-switch-ru" class="active">RU</a>
+            <a href="#" id="lang-switch-en">ENG</a>
+        </div>
+
+        <header class="header">
+            <img src="https://i.postimg.cc/Fsgq9MJg/1721313573084.jpg" alt="Фото профиля" class="profile-photo">
+            <div class="header-info">
+                <h1>
+                    <span class="lang-ru">Владислав Бевза</span>
+                    <span class="lang-en">Vladyslav Bevza</span>
+                </h1>
+                <p class="title">AI Creative Producer</p>
+                <div class="contact-info">
+                    <a href="mailto:merkoforua@gmail.com">merkoforua@gmail.com</a>
+                    <a href="https://t.me/merkoso" target="_blank">Telegram</a>
+                    <a href="https://www.linkedin.com/in/merkosoul/" target="_blank">LinkedIn</a>
+                </div>
+            </div>
+        </header>
+
+        <main>
+            <section class="profile">
+                <h2>
+                    <span class="lang-ru">Профиль</span>
+                    <span class="lang-en">Profile</span>
+                </h2>
+                <p>
+                    <span class="lang-ru block">AI-native креативный продюсер со степенью магистра психологии и 6+ летним опытом в медиа-продакшене. Специализируюсь на технически сложных или масштабных проектах, объединяю AI-инструменты, практические навыки производства и понимание психологии аудитории.</span>
+                    <span class="lang-en block">An AI-native Creative Producer with an M.A. in Psychology and 6+ years of media production experience. I specialize in technically complex and large-scale projects, combining AI tools, hands-on production skills, and an understanding of audience psychology.</span>
+                </p>
+            </section>
+
+            <section class="skills">
+                <h2>
+                    <span class="lang-ru">Ключевые компетенции</span>
+                    <span class="lang-en">Core Competencies</span>
+                </h2>
+                <div class="job-item">
+                    <h3>
+                        <span class="lang-ru">AI-продакшн</span>
+                        <span class="lang-en">AI Production</span>
+                    </h3>
+                    <ul>
+                        <li class="lang-ru list-item">Построение пайплайнов в масштабах продакшна для генерации видео, раскадровок, музыки, статики, концептов (Runway, Midjourney, ComfyUI, Krea.ai, FLUX и др.).</li>
+                        <li class="lang-en list-item">Building production-scale pipelines for generating video, storyboards, music, static images, and concepts (Runway, Midjourney, ComfyUI, Krea.ai, FLUX, etc.).</li>
+                        <li class="lang-ru list-item">Работа в GenAI медиа с первых дней Stable Diffusion.</li>
+                        <li class="lang-en list-item">Hands-on with GenAI media since the early days of Stable Diffusion.</li>
+                        <li class="lang-ru list-item">Практический опыт создания AI-видео с нуля: от сценария до финального рендера. <a href="https://www.youtube.com/@crypto_katana/videos" target="_blank" style="color: var(--accent-light);">Пример работ</a>.</li>
+                        <li class="lang-en list-item">Practical experience creating AI videos from scratch: from script to final render. <a href="https://www.youtube.com/@crypto_katana/videos" target="_blank" style="color: var(--accent-light);">Work sample</a>.</li>
+                    </ul>
+                </div>
+                 <div class="job-item">
+                    <h3>
+                        <span class="lang-ru">Креативное производство</span>
+                        <span class="lang-en">Creative Production</span>
+                    </h3>
+                    <ul>
+                        <li class="lang-ru list-item">Полный цикл производства: от идеи и режиссуры до монтажа, графики и звука.</li>
+                        <li class="lang-en list-item">Full-cycle production: from concept and direction to editing, graphics, and sound design.</li>
+                        <li class="lang-ru list-item">Уверенный уровень владения главными инструментами индустрии: Adobe Creative Suite (Premiere Pro, After Effects), DaVinci Resolve, CapCut.</li>
+                        <li class="lang-en list-item">Proficient with key industry tools: Adobe Creative Suite (Premiere Pro, After Effects), DaVinci Resolve, CapCut.</li>
+                        <li class="lang-ru list-item">Понимание специфики UGC-контента и коротких видеоформатов.</li>
+                        <li class="lang-en list-item">Understanding of UGC and short-form video specifics.</li>
+                    </ul>
+                </div>
+                 <div class="job-item">
+                    <h3>
+                        <span class="lang-ru">Подход к работе</span>
+                        <span class="lang-en">Work Approach</span>
+                    </h3>
+                    <ul>
+                        <li class="lang-ru list-item">Опыт работы в динамичной стартап-среде и нацеленность на результат.</li>
+                        <li class="lang-en list-item">Experienced in dynamic startup environments with a focus on delivering results.</li>
+                        <li class="lang-ru list-item">Способность брать на себя ответственность за полный цикл проекта, от идеи до финального продукта.</li>
+                        <li class="lang-en list-item">Ability to take ownership of the full project lifecycle, from concept to final product.</li>
+                        <li class="lang-ru list-item">Понимание важности системного подхода для быстрого тестирования гипотез и масштабирования.</li>
+                        <li class="lang-en list-item">Understanding the importance of a systematic approach for rapid hypothesis testing and scaling.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section class="experience">
+                <h2>
+                    <span class="lang-ru">Опыт работы</span>
+                    <span class="lang-en">Work Experience</span>
+                </h2>
+                <div class="job-item">
+                    <h3>
+                        <span class="lang-ru">AI-продюсер / Стратег по контенту | <span class="company">Фриланс</span></span>
+                        <span class="lang-en">AI Producer / Content Strategist | <span class="company">Freelance</span></span>
+                    </h3>
+                    <p class="date">2023 - <span class="lang-ru">Настоящее время</span><span class="lang-en">Present</span></p>
+                    <ul>
+                        <li class="lang-ru list-item">Разрабатывал и управлял GenAI пайплайнами для производства видео, создавая ролики "под ключ".</li>
+                        <li class="lang-en list-item">Developed and managed GenAI pipelines for end-to-end video production.</li>
+                        <li class="lang-ru list-item">Консультировал креативную студию, построив для них процесс генерации фотореалистичных персонажей в ComfyUI.</li>
+                        <li class="lang-en list-item">Consulted for a creative studio, building a workflow for photorealistic character generation in ComfyUI.</li>
+                    </ul>
+                </div>
+                
+                <div class="job-item">
+                    <h3>
+                        <span class="lang-ru">Креативный продюсер / Ведущий режиссёр монтажа | <span class="company">Natus Vincere (NAVI)</span></span>
+                        <span class="lang-en">Creative Producer / Lead Video Editor | <span class="company">Natus Vincere (NAVI)</span></span>
+                    </h3>
+                    <p class="date">2017 - 2023</p>
+                    <ul>
+                        <li class="lang-ru list-item">Был в ядре команды продакшн и пост-продакшн процессов для нескольких YouTube-каналов с многомиллионной аудиторией.</li>
+                        <li class="lang-en list-item">Served at the core of the production and post-production team for multiple YouTube channels with a multi-million audience.</li>
+                        <li class="lang-ru list-item">Создавал контент, формирующий эмоциональную связь с аудиторией (документальные фильмы, трибьюты, спонсорские интеграции).</li>
+                        <li class="lang-en list-item">Created content that builds an emotional connection with the audience (documentaries, tributes, sponsor integrations).</li>
+                    </ul>
+                </div>
+            </section>
+            
+            <section class="education">
+                <h2>
+                    <span class="lang-ru">Образование</span>
+                    <span class="lang-en">Education</span>
+                </h2>
+                 <div class="job-item">
+                    <h3>
+                        <span class="lang-ru">Магистр Психологии</span>
+                        <span class="lang-en">Master of Arts in Psychology</span>
+                    </h3>
+                    <p class="date">
+                        <span class="lang-ru">Каменец-Подольский национальный университет им. И. Огиенко | 2018</span>
+                        <span class="lang-en">Kamianets-Podіlskyi Ivan Ohiienko National University | 2018</span>
+                    </p>
+                    <ul>
+                        <li class="lang-ru list-item">Применяю знания из психологии для создания контента, который находит эмоциональный отклик у аудитории и релевантен для сферы mental health.</li>
+                        <li class="lang-en list-item">I apply psychological knowledge to create content that resonates emotionally with audiences and is relevant to the mental health domain.</li>
+                    </ul>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const body = document.body;
+            const switchToRu = document.getElementById('lang-switch-ru');
+            const switchToEn = document.getElementById('lang-switch-en');
+
+            function setLanguage(lang) {
+                if (lang === 'en') {
+                    body.classList.add('show-en');
+                    switchToEn.classList.add('active');
+                    switchToRu.classList.remove('active');
+                    document.documentElement.lang = 'en';
+                } else {
+                    body.classList.remove('show-en');
+                    switchToRu.classList.add('active');
+                    switchToEn.classList.remove('active');
+                    document.documentElement.lang = 'ru';
+                }
+            }
+
+            switchToRu.addEventListener('click', function(e) {
+                e.preventDefault();
+                setLanguage('ru');
+            });
+
+            switchToEn.addEventListener('click', function(e) {
+                e.preventDefault();
+                setLanguage('en');
+            });
+        });
+    </script>
+
+</body>
+</html>
